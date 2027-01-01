@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fffdf6;
+  --pine: #173d35;
+  --ink: #253e38;
+  --soft: #52635c;
+  --line: #d7dfd5;
+  --accent: #286251;
+  --wash: #e8f0e5;
+  --rust: #bd582e;
+  --button: #174b3e;
+  --on-button: white;
+  font: 106.25%/1.58 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #132621;
+    --pine: #f9f3dd;
+    --ink: #e2ece4;
+    --soft: #b7c8bc;
+    --line: #3b544b;
+    --accent: #b0dec2;
+    --wash: #254439;
+    --rust: #ef9b6b;
+    --button: #b0dec2;
+    --on-button: #122f28;
+  }
+}
+* { box-sizing: border-box }
+body { color: var(--ink); background: var(--paper); margin: 0 auto; max-width: 59rem; padding: 0 clamp(1.15rem, 5vw, 3.75rem) }
+header, nav, .brand, footer, .actions { display: flex; align-items: center }
+header, footer { justify-content: space-between; gap: .75rem; flex-wrap: wrap }
+header { padding: 1.25rem 0; border-bottom: 1px solid var(--line) }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px }
+.skip { position: absolute; top: -10rem; padding: .5rem; background: var(--paper) }
+.skip:focus { top: .25rem; z-index: 1 }
+header a, .button, footer a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none }
+.brand, h1, h2 { font-family: Baskerville, "Iowan Old Style", "Palatino Linotype", Georgia, serif; color: var(--pine); line-height: 1.08; letter-spacing: -.035em }
+.brand { gap: .65rem; font-size: 1.58rem; font-weight: 600 }
+.brand img { border-radius: 22% }
+nav { gap: clamp(.85rem, 3vw, 1.75rem) }
+nav a { font-size: .94rem; font-weight: 500; color: var(--soft); position: relative }
+nav a[aria-current] { color: var(--pine); font-weight: 650 }
+nav a[aria-current]::after { content: ""; height: 2px; background: var(--rust); position: absolute; inset: auto 0 .1rem }
+nav a:hover, footer a:hover { color: var(--rust) }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(2.6rem, 6vw, 3.95rem); font-weight: 500 }
+h2 { font-size: 2.12rem; font-weight: 500 }
+.welcome { display: grid; align-items: center; grid-template-columns: minmax(0,1.9fr) minmax(0,1fr); gap: 2rem; padding: clamp(2.75rem, 6vw, 4.5rem) 0 }
+.welcome p, .lead { font-size: 1.09rem; max-width: 48ch; text-wrap: pretty; margin-top: 1.05rem }
+.flower { width: 100%; height: auto; max-width: 17rem; justify-self: center }
+.actions { gap: .7rem; flex-wrap: wrap; margin-top: 1.6rem }
+.button { font-size: .93rem; line-height: 1.2; text-align: center; font-weight: 600; justify-content: center; padding: .83rem 1.18rem; border-radius: .75rem; background: var(--button); color: var(--on-button) }
+.button.secondary { background: var(--wash); color: var(--accent) }
+.button:hover { box-shadow: inset 0 0 0 2px var(--rust) }
+.welcome .address { font-size: .93rem; color: var(--soft) }
+.email { font-weight: 540; overflow-wrap: anywhere }
+.questions h2 { margin-bottom: 1rem }
+details { border-top: 1px solid var(--line) }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; list-style: none; font-weight: 530; cursor: pointer; color: var(--pine) }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; width: .48rem; height: .48rem; flex: none; border: solid var(--accent); border-width: 0 1.5px 1.5px 0; transform: translateY(-.1rem) rotate(45deg); margin-right: .4rem }
+details[open] summary::after { transform: translateY(.1rem) rotate(225deg) }
+summary:hover, details[open] summary { color: var(--accent) }
+details p { max-width: 66ch; color: var(--soft); padding: 0 1rem 1.22rem 0; text-wrap: pretty }
+.policy { max-width: 42rem; padding: 3.5rem 0; margin: auto }
+.policy .lead { max-width: none; font-size: 1.21rem; color: var(--pine) }
+.policy h2 { margin: 2rem 0 .5rem; font-size: 1.65rem; font-weight: 600 }
+.policy p + p { margin-top: .6rem }
+footer { color: var(--soft); font-size: .84rem; padding: 1.25rem 0 1.75rem; border-top: 1px solid var(--line) }
+@media (max-width: 42rem) {
+  header { padding: .8rem 0 }
+  .brand { font-size: 1.32rem; gap: .45rem }
+  .brand img { width: 33px; height: 33px }
+  nav a { font-size: .86rem }
+  .welcome { display: block; position: relative; padding: 2.8rem 0 2.6rem }
+  .flower { position: absolute; top: .65rem; right: 0; width: min(20%, 5rem) }
+  .welcome h1 { font-size: clamp(1.9rem,8vw,2.7rem); max-width: 80% }
+  .welcome p { font-size: 1rem; margin-top: 1.5rem }
+  .welcome .address { margin-top: 1rem }
+  .actions { gap: .5rem; margin-top: 1.3rem }
+  .button { font-size: .9rem; flex: 1; padding-inline: .5rem }
+  .policy { padding: 2.5rem 0 }
+  .questions h2 { font-size: 1.8rem }
+  footer { gap: 0; padding-block: 1rem }
+}
+@media (max-width: 22rem) {
+  .brand img { display: none }
+  .brand { font-size: 1.19rem }
+  .button { flex-basis: 100% }
+}
